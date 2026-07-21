@@ -1,0 +1,86 @@
+groups:
+  - name: wsdl_shield_security
+    interval: 30s
+    rules:
+
+      - alert: HighWSDLRequestRate
+        expr: rate(wsdl_requests_total[1m]) * 60 > 20
+        for: 1m
+        labels:
+          severity: warning
+          category: scanning
+        annotations:
+          summary: "Высокая частота WSDL-запросов"
+          description: >
+            WSDL-запросов в минуту: {{ $value | printf "%.0f" }}.
+            Возможно сканирование.
+
+      - alert: RateLimitExceededHigh
+        expr: rate(rate_limit_exceeded_total[5m]) * 60 > 10
+        for: 2m
+        labels:
+          severity: critical
+          category: scanning
+        annotations:
+          summary: "Критическое число срабатываний Rate Limiter"
+          description: >
+            Более 10 блокировок/мин за последние 5 минут.
+            Вероятно, активная атака сканирования.
+
+      - alert: HighAnomalyScore
+        expr: anomaly_score_avg < -0.5
+        for: 2m
+        labels:
+          severity: critical
+          category: anomaly
+        annotations:
+          summary: "Обнаружена аномалия поведения клиентов"
+          description: >
+            Средний балл аномальности: {{ $value | printf "%.2f" }}.
+            Порог: -0.5. Возможна скоординированная атака.
+
+      - alert: HighUnknownOperationRatio
+        expr: unknown_operation_ratio > 0.15
+        for: 3m
+        labels:
+          severity: warning
+          category: scanning
+        annotations:
+          summary: "Высокая доля запросов с неизвестными именами операций"
+          description: >
+            {{ $value | printf "%.0f%%" }} запросов используют имена операций
+            не из текущего маппинга. Признак использования реальных (не обфусцированных) имён.
+
+      - alert: WSDLMappingStale
+        expr: wsdl_mapping_age_seconds > 90000
+        for: 5m
+        labels:
+          severity: warning
+          category: operational
+        annotations:
+          summary: "Маппинг обфускации WSDL не обновлялся более 25 часов"
+          description: >
+            Возраст маппинга: {{ $value | printf "%.0f" }} секунд.
+            Проверьте работу Obfuscation Service.
+
+      - alert: ManyBlockedIPs
+        expr: anomaly_blocked_ips_total > 20
+        for: 1m
+        labels:
+          severity: critical
+          category: attack
+        annotations:
+          summary: "Более 20 IP-адресов заблокировано"
+          description: >
+            Заблокировано IP: {{ $value }}.
+            Возможна распределённая атака (DDoS-scanning).
+
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+          category: operational
+        annotations:
+          summary: "Сервис {{ $labels.service }} недоступен"
+          description: "Prometheus не может собрать метрики с {{ $labels.service }}"

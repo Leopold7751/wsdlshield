@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 680" width="780" height="680" font-family="Arial, sans-serif">
+  <rect width="780" height="680" fill="#F8FAFC" rx="12"/>
+  <text x="390" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#1E293B">Диаграмма состояний — запрос в паттерне «WSDL Shield»</text>
+
+  <circle cx="390" cy="70" r="18" fill="#1E293B"/>
+  <text x="390" y="102" text-anchor="middle" font-size="11" fill="#475569">Начало</text>
+
+  <rect x="290" y="118" width="200" height="44" rx="22" fill="#8B5CF6" stroke="#6D28D9" stroke-width="2"/>
+  <text x="390" y="145" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Запрос получен</text>
+
+  <rect x="290" y="202" width="200" height="44" rx="22" fill="#F59E0B" stroke="#D97706" stroke-width="2"/>
+  <text x="390" y="229" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Проверка Rate Limit</text>
+
+  <rect x="560" y="202" width="170" height="44" rx="22" fill="#EF4444" stroke="#B91C1C" stroke-width="2"/>
+  <text x="645" y="222" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Лимит превышен</text>
+  <text x="645" y="238" text-anchor="middle" font-size="10" fill="#FECACA">→ 429 Retry-After</text>
+
+  <rect x="290" y="293" width="200" height="44" rx="22" fill="#EC4899" stroke="#BE185D" stroke-width="2"/>
+  <text x="390" y="320" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Проверка аномалии</text>
+
+  <rect x="560" y="293" width="170" height="44" rx="22" fill="#EF4444" stroke="#B91C1C" stroke-width="2"/>
+  <text x="645" y="313" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Аномалия выявлена</text>
+  <text x="645" y="329" text-anchor="middle" font-size="10" fill="#FECACA">→ 403 Forbidden</text>
+
+  <rect x="290" y="383" width="200" height="44" rx="22" fill="#64748B" stroke="#475569" stroke-width="2"/>
+  <text x="390" y="410" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Маршрутизация</text>
+
+  <polygon points="390,455 450,490 390,525 330,490" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2"/>
+  <text x="390" y="487" text-anchor="middle" font-size="11" fill="#1E293B" font-weight="bold">?wsdl</text>
+
+  <rect x="95" y="550" width="185" height="44" rx="22" fill="#10B981" stroke="#059669" stroke-width="2"/>
+  <text x="187" y="577" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Обфускация WSDL</text>
+
+  <rect x="95" y="624" width="185" height="44" rx="22" fill="#6EE7B7" stroke="#059669" stroke-width="2"/>
+  <text x="187" y="644" text-anchor="middle" font-size="12" fill="#065F46" font-weight="bold">WSDL отправлен</text>
+  <text x="187" y="659" text-anchor="middle" font-size="10" fill="#065F46">→ 200 XML</text>
+
+  <rect x="505" y="550" width="205" height="44" rx="22" fill="#10B981" stroke="#059669" stroke-width="2"/>
+  <text x="607" y="571" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Деобфускация</text>
+  <text x="607" y="585" text-anchor="middle" font-size="11" fill="white" font-weight="bold">операции</text>
+
+  <rect x="505" y="622" width="205" height="44" rx="22" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+  <text x="607" y="649" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Проксирование → Сервис</text>
+
+  <circle cx="187" cy="672" r="0"/>
+  <circle cx="607" cy="673" r="0"/>
+
+  <rect x="50" y="202" width="190" height="44" rx="8" fill="#6366F1" stroke="#4338CA" stroke-width="1.5" stroke-dasharray="5,2"/>
+  <text x="145" y="222" text-anchor="middle" font-size="10" fill="white">log(RATE_LIMIT_EXCEEDED)</text>
+  <text x="145" y="238" text-anchor="middle" font-size="10" fill="#C7D2FE">AUDIT LOGGER</text>
+
+  <rect x="50" y="293" width="190" height="44" rx="8" fill="#6366F1" stroke="#4338CA" stroke-width="1.5" stroke-dasharray="5,2"/>
+  <text x="145" y="313" text-anchor="middle" font-size="10" fill="white">log(ANOMALY_DETECTED)</text>
+  <text x="145" y="329" text-anchor="middle" font-size="10" fill="#C7D2FE">AUDIT LOGGER</text>
+
+  <line x1="390" y1="88" x2="390" y2="116" stroke="#475569" stroke-width="1.5" marker-end="url(#sdArr)"/>
+  <line x1="390" y1="162" x2="390" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#sdArr)"/>
+  <line x1="490" y1="224" x2="558" y2="224" stroke="#EF4444" stroke-width="1.5" marker-end="url(#sdArrR)"/>
+  <text x="524" y="219" text-anchor="middle" font-size="10" fill="#EF4444" font-weight="bold">Лимит!</text>
+  <line x1="560" y1="224" x2="242" y2="224" stroke="#6366F1" stroke-width="1" stroke-dasharray="4,2" marker-end="url(#sdArrI)"/>
+  <line x1="390" y1="246" x2="390" y2="291" stroke="#475569" stroke-width="1.5" marker-end="url(#sdArr)"/>
+  <text x="408" y="272" font-size="10" fill="#22C55E">OK</text>
+  <line x1="490" y1="315" x2="558" y2="315" stroke="#EF4444" stroke-width="1.5" marker-end="url(#sdArrR)"/>
+  <text x="524" y="310" text-anchor="middle" font-size="10" fill="#EF4444" font-weight="bold">Аномалия!</text>
+  <line x1="560" y1="315" x2="242" y2="315" stroke="#6366F1" stroke-width="1" stroke-dasharray="4,2" marker-end="url(#sdArrI)"/>
+  <line x1="390" y1="337" x2="390" y2="381" stroke="#475569" stroke-width="1.5" marker-end="url(#sdArr)"/>
+  <text x="408" y="362" font-size="10" fill="#22C55E">OK</text>
+  <line x1="390" y1="427" x2="390" y2="453" stroke="#475569" stroke-width="1.5" marker-end="url(#sdArr)"/>
+  <line x1="330" y1="490" x2="187" y2="490" stroke="#10B981" stroke-width="1.5"/>
+  <line x1="187" y1="490" x2="187" y2="548" stroke="#10B981" stroke-width="1.5" marker-end="url(#sdArrG)"/>
+  <text x="258" y="484" text-anchor="middle" font-size="10" fill="#10B981" font-weight="bold">GET ?wsdl</text>
+  <line x1="450" y1="490" x2="607" y2="490" stroke="#64748B" stroke-width="1.5"/>
+  <line x1="607" y1="490" x2="607" y2="548" stroke="#64748B" stroke-width="1.5" marker-end="url(#sdArr)"/>
+  <text x="528" y="484" text-anchor="middle" font-size="10" fill="#475569" font-weight="bold">POST SOAP</text>
+  <line x1="187" y1="594" x2="187" y2="622" stroke="#10B981" stroke-width="1.5" marker-end="url(#sdArrG)"/>
+  <line x1="607" y1="594" x2="607" y2="620" stroke="#475569" stroke-width="1.5" marker-end="url(#sdArr)"/>
+
+  <defs>
+    <marker id="sdArr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#475569"/>
+    </marker>
+    <marker id="sdArrR" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#EF4444"/>
+    </marker>
+    <marker id="sdArrG" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#10B981"/>
+    </marker>
+    <marker id="sdArrI" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#6366F1"/>
+    </marker>
+  </defs>
+</svg>

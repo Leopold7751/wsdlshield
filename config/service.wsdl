@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+  name="PaymentService"
+  targetNamespace="http://bank.example.com/payment"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:tns="http://bank.example.com/payment"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <types>
+    <xsd:schema targetNamespace="http://bank.example.com/payment">
+      <xsd:element name="processPaymentRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="amount" type="xsd:decimal"/>
+            <xsd:element name="currency" type="xsd:string"/>
+            <xsd:element name="accountFrom" type="xsd:string"/>
+            <xsd:element name="accountTo" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="processPaymentResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="transactionId" type="xsd:string"/>
+            <xsd:element name="status" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getAccountBalanceRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="accountId" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getAccountBalanceResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="balance" type="xsd:decimal"/>
+            <xsd:element name="currency" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="authenticateRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="username" type="xsd:string"/>
+            <xsd:element name="password" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="authenticateResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="token" type="xsd:string"/>
+            <xsd:element name="expiresIn" type="xsd:integer"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="processPaymentInput">
+    <part name="parameters" element="tns:processPaymentRequest"/>
+  </message>
+  <message name="processPaymentOutput">
+    <part name="parameters" element="tns:processPaymentResponse"/>
+  </message>
+  <message name="getAccountBalanceInput">
+    <part name="parameters" element="tns:getAccountBalanceRequest"/>
+  </message>
+  <message name="getAccountBalanceOutput">
+    <part name="parameters" element="tns:getAccountBalanceResponse"/>
+  </message>
+  <message name="authenticateInput">
+    <part name="parameters" element="tns:authenticateRequest"/>
+  </message>
+  <message name="authenticateOutput">
+    <part name="parameters" element="tns:authenticateResponse"/>
+  </message>
+
+  <portType name="PaymentPortType">
+    <operation name="processPayment">
+      <input message="tns:processPaymentInput"/>
+      <output message="tns:processPaymentOutput"/>
+    </operation>
+    <operation name="getAccountBalance">
+      <input message="tns:getAccountBalanceInput"/>
+      <output message="tns:getAccountBalanceOutput"/>
+    </operation>
+    <operation name="authenticate">
+      <input message="tns:authenticateInput"/>
+      <output message="tns:authenticateOutput"/>
+    </operation>
+  </portType>
+
+  <binding name="PaymentSOAPBinding" type="tns:PaymentPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="processPayment">
+      <soap:operation soapAction="http://bank.example.com/payment/processPayment"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="getAccountBalance">
+      <soap:operation soapAction="http://bank.example.com/payment/getAccountBalance"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="authenticate">
+      <soap:operation soapAction="http://bank.example.com/payment/authenticate"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="PaymentService">
+    <port name="PaymentPort" binding="tns:PaymentSOAPBinding">
+      <soap:address location="http://protected-service:8080/payment"/>
+    </port>
+  </service>
+</definitions>

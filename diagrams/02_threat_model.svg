@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" width="920" height="620" font-family="Arial, sans-serif">
+  <rect width="920" height="620" fill="#0F172A" rx="12"/>
+  <text x="460" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#F1F5F9">Модель угроз WSDL-сервисов (ФСТЭК России)</text>
+
+  <rect x="30" y="240" width="130" height="120" rx="10" fill="#7F1D1D" stroke="#EF4444" stroke-width="2"/>
+  <text x="95" y="273" text-anchor="middle" font-size="13" fill="#FCA5A5" font-weight="bold">НАРУШИТЕЛЬ</text>
+  <text x="95" y="292" text-anchor="middle" font-size="10" fill="#FCA5A5">Н1 — Хакер</text>
+  <text x="95" y="308" text-anchor="middle" font-size="10" fill="#FCA5A5">Н2 — Конкурент</text>
+  <text x="95" y="324" text-anchor="middle" font-size="10" fill="#FCA5A5">Н3 — Инсайдер</text>
+  <text x="95" y="340" text-anchor="middle" font-size="10" fill="#FCA5A5">Н4 — Пентестер</text>
+
+  <rect x="220" y="200" width="145" height="140" rx="10" fill="#1E3A5F" stroke="#3B82F6" stroke-width="2"/>
+  <text x="292" y="225" text-anchor="middle" font-size="12" fill="#93C5FD" font-weight="bold">ИНСТРУМЕНТЫ</text>
+  <text x="292" y="245" text-anchor="middle" font-size="10" fill="#BFDBFE">WSDLer (Burp Suite)</text>
+  <text x="292" y="262" text-anchor="middle" font-size="10" fill="#BFDBFE">SoapUI / zeep</text>
+  <text x="292" y="279" text-anchor="middle" font-size="10" fill="#BFDBFE">nmap NSE-скрипты</text>
+  <text x="292" y="296" text-anchor="middle" font-size="10" fill="#BFDBFE">nikto / dirb</text>
+  <text x="292" y="313" text-anchor="middle" font-size="10" fill="#BFDBFE">curl / Postman</text>
+
+  <rect x="430" y="60" width="155" height="90" rx="8" fill="#1C1917" stroke="#78716C" stroke-width="1.5"/>
+  <rect x="430" y="60" width="155" height="26" rx="8" fill="#78716C"/>
+  <rect x="430" y="78" width="155" height="8" fill="#78716C"/>
+  <text x="507" y="79" text-anchor="middle" font-size="11" fill="white" font-weight="bold">ЭТАП 1: РАЗВЕДКА</text>
+  <text x="507" y="100" text-anchor="middle" font-size="10" fill="#D6D3D1">GET /?wsdl</text>
+  <text x="507" y="116" text-anchor="middle" font-size="10" fill="#D6D3D1">GET /service?WSDL</text>
+  <text x="507" y="132" text-anchor="middle" font-size="10" fill="#D6D3D1">УБИ.044</text>
+
+  <rect x="430" y="180" width="155" height="90" rx="8" fill="#1C1917" stroke="#78716C" stroke-width="1.5"/>
+  <rect x="430" y="180" width="155" height="26" rx="8" fill="#92400E"/>
+  <rect x="430" y="198" width="155" height="8" fill="#92400E"/>
+  <text x="507" y="199" text-anchor="middle" font-size="11" fill="white" font-weight="bold">ЭТАП 2: ПАРСИНГ</text>
+  <text x="507" y="218" text-anchor="middle" font-size="10" fill="#D6D3D1">Разбор WSDL</text>
+  <text x="507" y="234" text-anchor="middle" font-size="10" fill="#D6D3D1">Список операций</text>
+  <text x="507" y="250" text-anchor="middle" font-size="10" fill="#D6D3D1">Генерация клиента</text>
+
+  <rect x="430" y="300" width="155" height="90" rx="8" fill="#1C1917" stroke="#78716C" stroke-width="1.5"/>
+  <rect x="430" y="300" width="155" height="26" rx="8" fill="#7C2D12"/>
+  <rect x="430" y="318" width="155" height="8" fill="#7C2D12"/>
+  <text x="507" y="319" text-anchor="middle" font-size="11" fill="white" font-weight="bold">ЭТАП 3: ФАЗЗИНГ</text>
+  <text x="507" y="338" text-anchor="middle" font-size="10" fill="#D6D3D1">XML Injection</text>
+  <text x="507" y="354" text-anchor="middle" font-size="10" fill="#D6D3D1">XXE нагрузки</text>
+  <text x="507" y="370" text-anchor="middle" font-size="10" fill="#D6D3D1">Billion Laughs</text>
+
+  <rect x="430" y="420" width="155" height="70" rx="8" fill="#450A0A" stroke="#DC2626" stroke-width="2"/>
+  <text x="507" y="448" text-anchor="middle" font-size="11" fill="#FCA5A5" font-weight="bold">ЭТАП 4: АТАКА</text>
+  <text x="507" y="466" text-anchor="middle" font-size="10" fill="#FCA5A5">Эксплуатация уязвимостей</text>
+
+  <rect x="640" y="60" width="150" height="70" rx="8" fill="#1A2E1A" stroke="#22C55E" stroke-width="2"/>
+  <text x="715" y="88" text-anchor="middle" font-size="12" fill="#86EFAC" font-weight="bold">НАРУШЕНИЕ</text>
+  <text x="715" y="106" text-anchor="middle" font-size="12" fill="#86EFAC" font-weight="bold">КОНФ-СТИ</text>
+  <text x="715" y="120" text-anchor="middle" font-size="10" fill="#A7F3D0">Утечка данных</text>
+
+  <rect x="640" y="195" width="150" height="70" rx="8" fill="#1C1A10" stroke="#EAB308" stroke-width="2"/>
+  <text x="715" y="223" text-anchor="middle" font-size="12" fill="#FDE047" font-weight="bold">НАРУШЕНИЕ</text>
+  <text x="715" y="241" text-anchor="middle" font-size="12" fill="#FDE047" font-weight="bold">ЦЕЛОСТНОСТИ</text>
+  <text x="715" y="255" text-anchor="middle" font-size="10" fill="#FEF08A">Изменение данных</text>
+
+  <rect x="640" y="330" width="150" height="70" rx="8" fill="#1C100A" stroke="#F97316" stroke-width="2"/>
+  <text x="715" y="358" text-anchor="middle" font-size="12" fill="#FDBA74" font-weight="bold">НАРУШЕНИЕ</text>
+  <text x="715" y="376" text-anchor="middle" font-size="12" fill="#FDBA74" font-weight="bold">ДОСТУПНОСТИ</text>
+  <text x="715" y="390" text-anchor="middle" font-size="10" fill="#FED7AA">DoS / XML Bomb</text>
+
+  <rect x="635" y="455" width="260" height="130" rx="10" fill="#0C1A2E" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="765" y="478" text-anchor="middle" font-size="12" fill="#93C5FD" font-weight="bold">Актуальные угрозы (БДУ ФСТЭК)</text>
+  <text x="650" y="498" font-size="10" fill="#BFDBFE">• УБИ.044 — Сканирование портов/служб</text>
+  <text x="650" y="514" font-size="10" fill="#BFDBFE">• УБИ.090 — Получение аутент. данных</text>
+  <text x="650" y="530" font-size="10" fill="#BFDBFE">• УБИ.107 — Перебор параметров запросов</text>
+  <text x="650" y="546" font-size="10" fill="#BFDBFE">• УБИ.165 — Раскрытие данных алгоритмами</text>
+  <text x="650" y="562" font-size="10" fill="#BFDBFE">• УБИ.029 — Слабости сетевых протоколов</text>
+
+  <line x1="160" y1="295" x2="218" y2="295" stroke="#EF4444" stroke-width="2" marker-end="url(#at1)"/>
+  <line x1="365" y1="230" x2="428" y2="120" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#at2)"/>
+  <line x1="365" y1="260" x2="428" y2="240" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#at2)"/>
+  <line x1="365" y1="280" x2="428" y2="350" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#at2)"/>
+  <line x1="507" y1="150" x2="507" y2="178" stroke="#EF4444" stroke-width="1.5" marker-end="url(#at1)"/>
+  <line x1="507" y1="270" x2="507" y2="298" stroke="#EF4444" stroke-width="1.5" marker-end="url(#at1)"/>
+  <line x1="507" y1="390" x2="507" y2="418" stroke="#EF4444" stroke-width="1.5" marker-end="url(#at1)"/>
+  <line x1="585" y1="445" x2="638" y2="110" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#at1)"/>
+  <line x1="585" y1="455" x2="638" y2="240" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#at1)"/>
+  <line x1="585" y1="465" x2="638" y2="360" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#at1)"/>
+
+  <rect x="415" y="40" width="400" height="450" rx="15" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="600" y="502" text-anchor="middle" font-size="10" fill="#475569">DMZ — Демилитаризованная зона</text>
+
+  <defs>
+    <marker id="at1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#EF4444"/>
+    </marker>
+    <marker id="at2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" font-family="Arial, sans-serif">
+  <rect width="960" height="700" fill="#FAFAFA" rx="12"/>
+  <text x="480" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#1E293B">Диаграмма последовательности — паттерн «WSDL Shield»</text>
+
+
+  <rect x="42"  y="50" width="76" height="44" rx="8" fill="#3B82F6"/>
+  <text x="80"  y="77" text-anchor="middle" font-size="11" fill="white" font-weight="bold">CLIENT</text>
+
+  <rect x="162" y="50" width="76" height="44" rx="8" fill="#EF4444"/>
+  <text x="200" y="77" text-anchor="middle" font-size="11" fill="white" font-weight="bold">ATTACKER</text>
+
+  <rect x="292" y="50" width="76" height="44" rx="8" fill="#8B5CF6"/>
+  <text x="330" y="77" text-anchor="middle" font-size="11" fill="white" font-weight="bold">GATEWAY</text>
+
+  <rect x="412" y="50" width="76" height="44" rx="8" fill="#F59E0B"/>
+  <text x="450" y="71" text-anchor="middle" font-size="10" fill="white" font-weight="bold">RATE</text>
+  <text x="450" y="84" text-anchor="middle" font-size="10" fill="white" font-weight="bold">LIMITER</text>
+
+  <rect x="532" y="50" width="76" height="44" rx="8" fill="#10B981"/>
+  <text x="570" y="71" text-anchor="middle" font-size="10" fill="white" font-weight="bold">WSDL</text>
+  <text x="570" y="84" text-anchor="middle" font-size="10" fill="white" font-weight="bold">OBFUSC.</text>
+
+  <rect x="652" y="50" width="76" height="44" rx="8" fill="#EC4899"/>
+  <text x="690" y="71" text-anchor="middle" font-size="10" fill="white" font-weight="bold">ANOMALY</text>
+  <text x="690" y="84" text-anchor="middle" font-size="10" fill="white" font-weight="bold">DETECT.</text>
+
+  <rect x="782" y="50" width="76" height="44" rx="8" fill="#6366F1"/>
+  <text x="820" y="71" text-anchor="middle" font-size="10" fill="white" font-weight="bold">AUDIT</text>
+  <text x="820" y="84" text-anchor="middle" font-size="10" fill="white" font-weight="bold">LOGGER</text>
+
+  <line x1="80"  y1="94" x2="80"  y2="688" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="200" y1="94" x2="200" y2="688" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="330" y1="94" x2="330" y2="688" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="450" y1="94" x2="450" y2="688" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="570" y1="94" x2="570" y2="688" stroke="#10B981" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="690" y1="94" x2="690" y2="688" stroke="#EC4899" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <line x1="820" y1="94" x2="820" y2="688" stroke="#6366F1" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+  <rect x="0" y="108" width="958" height="18" rx="0" fill="#EFF6FF"/>
+  <text x="480" y="121" text-anchor="middle" font-size="11" fill="#1D4ED8" font-weight="bold">СЦЕНАРИЙ 1 — Легитимный клиент запрашивает обфусцированный WSDL</text>
+
+  <line x1="80" y1="145" x2="326" y2="145" stroke="#3B82F6" stroke-width="1.5" marker-end="url(#seqArr)"/>
+  <text x="200" y="140" text-anchor="middle" font-size="10" fill="#1E40AF">GET /?wsdl</text>
+
+  <line x1="330" y1="165" x2="446" y2="165" stroke="#F59E0B" stroke-width="1.5" marker-end="url(#seqArr)"/>
+  <text x="388" y="160" text-anchor="middle" font-size="10" fill="#92400E">check(ip, wsdl)</text>
+
+  <line x1="450" y1="182" x2="334" y2="182" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#seqArr)"/>
+  <text x="392" y="178" text-anchor="middle" font-size="10" fill="#92400E">200 OK</text>
+
+  <line x1="330" y1="200" x2="686" y2="200" stroke="#EC4899" stroke-width="1.5" marker-end="url(#seqArr)"/>
+  <text x="510" y="196" text-anchor="middle" font-size="10" fill="#9D174D">analyze(ip, __wsdl__)</text>
+
+  <line x1="690" y1="218" x2="334" y2="218" stroke="#EC4899" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#seqArr)"/>
+  <text x="512" y="214" text-anchor="middle" font-size="10" fill="#9D174D">anomaly=false</text>
+
+  <line x1="330" y1="238" x2="566" y2="238" stroke="#10B981" stroke-width="1.5" marker-end="url(#seqArr)"/>
+  <text x="448" y="233" text-anchor="middle" font-size="10" fill="#065F46">GET /wsdl</text>
+
+  <line x1="570" y1="258" x2="334" y2="258" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#seqArr)"/>
+  <text x="452" y="254" text-anchor="middle" font-size="10" fill="#065F46">obfuscated XML</text>
+
+  <line x1="330" y1="278" x2="816" y2="278" stroke="#6366F1" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#seqArr)"/>
+  <text x="574" y="274" text-anchor="middle" font-size="10" fill="#3730A3">log(WSDL_REQUEST)</text>
+
+  <line x1="326" y1="298" x2="84" y2="298" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#seqArr)"/>
+  <text x="200" y="293" text-anchor="middle" font-size="10" fill="#1E40AF">200 Obfuscated WSDL</text>
+
+  <rect x="0" y="315" width="958" height="18" fill="#FEF2F2"/>
+  <text x="480" y="328" text-anchor="middle" font-size="11" fill="#B91C1C" font-weight="bold">СЦЕНАРИЙ 2 — Злоумышленник-сканер (повторные запросы WSDL)</text>
+
+  <line x1="200" y1="350" x2="326" y2="350" stroke="#EF4444" stroke-width="1.5" marker-end="url(#seqArrR)"/>
+  <text x="262" y="345" text-anchor="middle" font-size="10" fill="#991B1B">GET /?wsdl ×6</text>
+
+  <line x1="330" y1="368" x2="446" y2="368" stroke="#F59E0B" stroke-width="1.5" marker-end="url(#seqArr)"/>
+  <text x="388" y="363" text-anchor="middle" font-size="10" fill="#92400E">check(ip, wsdl)</text>
+
+  <line x1="450" y1="386" x2="334" y2="386" stroke="#EF4444" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#seqArrR)"/>
+  <text x="392" y="382" text-anchor="middle" font-size="10" fill="#B91C1C" font-weight="bold">429 LIMIT EXCEEDED</text>
+
+  <line x1="330" y1="405" x2="816" y2="405" stroke="#6366F1" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#seqArr)"/>
+  <text x="574" y="401" text-anchor="middle" font-size="10" fill="#3730A3">log(RATE_LIMIT_EXCEEDED)</text>
+
+  <line x1="326" y1="422" x2="204" y2="422" stroke="#EF4444" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#seqArrR)"/>
+  <text x="262" y="418" text-anchor="middle" font-size="10" fill="#B91C1C" font-weight="bold">429 + Retry-After: 60</text>
+
+  <rect x="0" y="440" width="958" height="18" fill="#FFF7ED"/>
+  <text x="480" y="453" text-anchor="middle" font-size="11" fill="#C2410C" font-weight="bold">СЦЕНАРИЙ 3 — SOAP-запрос с реальным именем операции (обход обфускации)</text>
+
+  <line x1="200" y1="475" x2="326" y2="475" stroke="#EF4444" stroke-width="1.5" marker-end="url(#seqArrR)"/>
+  <text x="262" y="470" text-anchor="middle" font-size="10" fill="#991B1B">POST SOAP (processPayment)</text>
+
+  <line x1="330" y1="493" x2="566" y2="493" stroke="#10B981" stroke-width="1.5" marker-end="url(#seqArr)"/>
+  <text x="448" y="488" text-anchor="middle" font-size="10" fill="#065F46">deobfuscate(processPayment)</text>
+
+  <line x1="570" y1="511" x2="334" y2="511" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#seqArrR)"/>
+  <text x="452" y="507" text-anchor="middle" font-size="10" fill="#B91C1C" font-weight="bold">valid=false (не псевдоним!)</text>
+
+  <line x1="330" y1="530" x2="816" y2="530" stroke="#6366F1" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#seqArr)"/>
+  <text x="574" y="526" text-anchor="middle" font-size="10" fill="#3730A3">log(UNKNOWN_OPERATION, CRITICAL)</text>
+
+  <line x1="326" y1="548" x2="204" y2="548" stroke="#EF4444" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#seqArrR)"/>
+  <text x="262" y="544" text-anchor="middle" font-size="10" fill="#B91C1C" font-weight="bold">403 Forbidden</text>
+
+  <rect x="30" y="578" width="380" height="60" rx="8" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="220" y="597" text-anchor="middle" font-size="11" fill="#475569" font-weight="bold">Обозначения</text>
+  <line x1="46" y1="614" x2="96" y2="614" stroke="#1E40AF" stroke-width="1.5"/>
+  <text x="102" y="618" font-size="10" fill="#475569">Прямой вызов</text>
+  <line x1="180" y1="614" x2="230" y2="614" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="236" y="618" font-size="10" fill="#475569">Ответ (return)</text>
+  <line x1="46" y1="632" x2="96" y2="632" stroke="#EF4444" stroke-width="2"/>
+  <text x="102" y="636" font-size="10" fill="#475569">Блокирующий ответ</text>
+
+  <defs>
+    <marker id="seqArr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#475569"/>
+    </marker>
+    <marker id="seqArrR" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+</svg>

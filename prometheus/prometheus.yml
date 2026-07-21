@@ -1,0 +1,50 @@
+global:
+  scrape_interval:     15s
+  evaluation_interval: 15s
+  external_labels:
+    project: 'wsdl-shield'
+
+rule_files:
+  - "alerts.yml"
+
+scrape_configs:
+
+  - job_name: 'gateway'
+    static_configs:
+      - targets: ['gateway:8443']
+        labels:
+          service: 'api-gateway'
+    metrics_path: /metrics
+
+  - job_name: 'rate-limiter'
+    static_configs:
+      - targets: ['rate-limiter:8001']
+        labels:
+          service: 'rate-limiter'
+    metrics_path: /metrics
+
+  - job_name: 'obfuscation'
+    static_configs:
+      - targets: ['obfuscation:8002']
+        labels:
+          service: 'obfuscation'
+    metrics_path: /metrics
+
+  - job_name: 'anomaly-detector'
+    static_configs:
+      - targets: ['anomaly-detector:8003']
+        labels:
+          service: 'anomaly-detector'
+    metrics_path: /metrics
+
+  - job_name: 'audit-logger'
+    static_configs:
+      - targets: ['audit-logger:8004']
+        labels:
+          service: 'audit-logger'
+    metrics_path: /metrics
+
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']

@@ -1,0 +1,237 @@
+version: "3.9"
+
+
+networks:
+  wsdl-shield-net:
+    driver: bridge
+
+volumes:
+  redis-data:
+  prometheus-data:
+  grafana-data:
+
+x-common-env: &common-env
+  REDIS_URL: redis://redis:6379
+
+x-healthcheck-defaults: &hc-defaults
+  interval: 15s
+  timeout: 5s
+  retries: 3
+  start_period: 10s
+
+services:
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: wsdl-redis
+    restart: unless-stopped
+    command: redis-server --save 60 1 --loglevel warning
+    volumes:
+      - redis-data:/data
+    networks:
+      - wsdl-shield-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      <<: *hc-defaults
+    ports:
+      - "6379:6379"
+
+  protected-service:
+    image: python:3.11-slim
+    container_name: wsdl-protected-service
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./config/protected_service.py:/app/main.py:ro
+    command: >
+      sh -c "pip install fastapi uvicorn --quiet &&
+             uvicorn main:app --host 0.0.0.0 --port 8080"
+    networks:
+      - wsdl-shield-net
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      <<: *hc-defaults
+
+  rate-limiter:
+    build:
+      context: ./rate-limiter
+      dockerfile: Dockerfile
+    container_name: wsdl-rate-limiter
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      PORT: "8001"
+      WSDL_LIMIT: "5"
+      WSDL_WINDOW: "60"
+      SOAP_LIMIT: "100"
+      SOAP_WINDOW: "60"
+    command: uvicorn main:app --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+    networks:
+      - wsdl-shield-net
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      <<: *hc-defaults
+
+  obfuscation:
+    build:
+      context: ./obfuscation
+      dockerfile: Dockerfile
+    container_name: wsdl-obfuscation
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      PORT: "8002"
+      WSDL_PATH: /config/service.wsdl
+      OBFUSCATION_KEY: "change-me-to-a-32-char-secret-key!"
+      ROTATION_HOURS: "24"
+    command: uvicorn main:app --host 0.0.0.0 --port 8002
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./config/service.wsdl:/config/service.wsdl:ro
+    networks:
+      - wsdl-shield-net
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      <<: *hc-defaults
+
+  anomaly-detector:
+    build:
+      context: ./anomaly-detector
+      dockerfile: Dockerfile
+    container_name: wsdl-anomaly-detector
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      PORT: "8003"
+      WINDOW_SECONDS: "60"
+      ANOMALY_THRESHOLD: "-0.6"
+      MIN_EVENTS: "10"
+      BLOCK_DURATION: "300"
+    command: uvicorn main:app --host 0.0.0.0 --port 8003
+    ports:
+      - "8003:8003"
+    networks:
+      - wsdl-shield-net
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')"]
+      <<: *hc-defaults
+
+  audit-logger:
+    build:
+      context: ./audit-logger
+      dockerfile: Dockerfile
+    container_name: wsdl-audit-logger
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      PORT: "8004"
+      MAX_MEMORY_LOG: "1000"
+      LOG_TTL: "86400"
+    command: uvicorn main:app --host 0.0.0.0 --port 8004
+    ports:
+      - "8004:8004"
+    networks:
+      - wsdl-shield-net
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8004/health')"]
+      <<: *hc-defaults
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: wsdl-gateway
+    restart: unless-stopped
+    environment:
+      RATE_LIMITER_URL:     http://rate-limiter:8001
+      ANOMALY_DETECTOR_URL: http://anomaly-detector:8003
+      OBFUSCATION_URL:      http://obfuscation:8002
+      PROTECTED_URL:        http://protected-service:8080
+      AUDIT_LOGGER_URL:     http://audit-logger:8004
+      PORT: "8443"
+    command: uvicorn main:app --host 0.0.0.0 --port 8443
+    ports:
+      - "8443:8443"
+    networks:
+      - wsdl-shield-net
+    depends_on:
+      rate-limiter:
+        condition: service_healthy
+      obfuscation:
+        condition: service_healthy
+      anomaly-detector:
+        condition: service_healthy
+      audit-logger:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8443/health')"]
+      <<: *hc-defaults
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: wsdl-prometheus
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+      - --web.console.libraries=/etc/prometheus/console_libraries
+      - --web.console.templates=/etc/prometheus/consoles
+      - --web.enable-lifecycle
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - wsdl-shield-net
+    depends_on:
+      - gateway
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9090/-/healthy"]
+      <<: *hc-defaults
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: wsdl-grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER:     admin
+      GF_SECURITY_ADMIN_PASSWORD: wsdlshield123
+      GF_USERS_ALLOW_SIGN_UP:     "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/wsdl-shield.json
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    networks:
+      - wsdl-shield-net
+    depends_on:
+      - prometheus
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      <<: *hc-defaults
